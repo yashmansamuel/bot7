@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo TeleChat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+    <div class="login-box" id="loginBox">
+        <div class="memory-circle" id="memoryCircle">M</div>
+        <h2>Neo TeleChat</h2>
+        <input type="text" id="username" placeholder="Enter your name">
+        <input type="text" id="usercode" placeholder="Enter code to login">
+        <button onclick="loginUser()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l8 8h-6v8h-4v-8h-6z"/></svg>
+            Login
+        </button>
+    </div>
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content">
+            <h3>Welcome to Neo TeleChat</h3>
+            <p>Chat with <span id="modalUserName"></span> (Code: <span id="modalUserCode"></span>)</p>
+            <p>Remember your code: Forgetting it might mean losing access to your profile.</p>
+            <button onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+    <!-- Memory Page -->
+    <div id="memoryPage">
+        <div class="close-memory" onclick="closeMemoryPage()">×</div>
+        <div class="memory-header">TeleChat Memory - All Users Data (Tokens)</div>
+        <div id="memoryContent"></div>
+    </div>
+    <div id="chatApp">
+        <div class="top-bar">
+            <div class="profile-container">
+                <div class="profile-circle" id="profileCircle"></div>
+                <div class="profile-code" id="profileCode"></div>
+                <div class="theme-toggle" id="themeToggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="sun">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="moon">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </div>
+                <div id="themeMenu" class="theme-menu">
+                    <button class="theme-option" onclick="setTheme('light')">Light Mode</button>
+                    <button class="theme-option" onclick="setTheme('dark')">Dark Mode</button>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="sidebar">
+                <h2>Neo TeleChat</h2>
+                <div class="search-box">
+                    <input type="text" id="userSearch" placeholder="Enter user code..." onkeyup="searchUserByCode()" />
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 1 0-14 0 7 7 0 0 0 14 0z"/></svg>
+                </div>
+                <div class="chat-list" id="chatList"></div>
+            </div>
+            <div class="chat-area">
+                <div class="chat-header" id="chatHeader">Chat Area</div>
+                <div class="messages" id="messages"></div>
+                <div class="input-area">
+                    <input type="text" id="messageInput" placeholder="Type a message..." />
+                    <svg class="send-icon" onclick="sendMessage()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22,2 15,22 11,13 2,9 22,2"></polygon>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
